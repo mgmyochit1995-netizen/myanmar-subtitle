@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Myanmar Subtitle Generator — Free</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24385b,#0b1220 58%);color:#f2f5fc;font-family:system-ui,"Noto Sans Myanmar",sans-serif;min-height:100vh;padding:34px 16px}.wrap{max-width:800px;margin:auto}.eyebrow{color:#9db4ff;font-size:12px;letter-spacing:2px;font-weight:700}h1{font-size:clamp(28px,5vw,43px);margin:12px 0}.intro{color:#b4c0d5;line-height:1.9}.panel,.note{background:#151f32;border:1px solid #2d3c57;border-radius:20px;padding:22px;margin-top:22px}.filebox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 14px;border:1px dashed #657ba5;border-radius:15px;background:#0e1728;text-align:center}.filebox span,.note li,footer{color:#aab7ce;font-size:14px;line-height:1.8}input{max-width:100%;margin-top:8px}.settings{display:flex;flex-direction:column;gap:8px;margin-top:18px;color:#cbd5e7}select{background:#0d1627;color:white;border:1px solid #3b4c6c;padding:12px;border-radius:10px}button{width:100%;padding:14px;border:0;border-radius:11px;background:#6688ff;color:white;font-weight:700;font-size:16px;margin-top:16px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.secondary{background:#30415f}#status{white-space:pre-wrap;color:#c6d3ec;line-height:1.7;margin-top:16px}.progress{height:7px;background:#26344c;border-radius:9px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#80a0ff;transition:width .2s}textarea{width:100%;min-height:280px;background:#080e19;color:#eef3ff;border:1px solid #34445f;border-radius:10px;padding:13px;margin-top:10px;font:13px/1.7 ui-monospace,monospace}.buttons{display:flex;gap:10px}.buttons button{flex:1}.note h2{margin-top:0;font-size:18px}.note ul{padding-left:22px}footer{text-align:center;margin:20px 0;color:#8291aa}h2{font-size:19px}
+</style></head>
+<body><main class="wrap">
+<div class="eyebrow">FREE · NO API KEY · IN-BROWSER AI</div>
+<h1>Myanmar Subtitle Generator</h1>
+<p class="intro">မြန်မာအသံ / ဗီဒီယိုကို မြန်မာစာတန်းထိုး SRT အဖြစ် ပြောင်းပါ။ အသံဖိုင်ကို Server ပေါ်မတင်ဘဲ ကိုယ့် Browser ထဲမှာပဲ လုပ်ဆောင်ပါတယ်။</p>
+<section class="panel">
+<label class="filebox" for="file"><strong>အသံ သို့မဟုတ် ဗီဒီယိုဖိုင် ရွေးပါ</strong><span>MP3 · WAV · M4A · MP4 · WEBM (Browser ပံ့ပိုးသည့် format များ)</span><input id="file" type="file" accept="audio/*,video/mp4,video/webm"></label>
+<div class="settings"><label for="model">AI Model</label><select id="model"><option value="Xenova/whisper-base">Whisper Base — ပိုပေါ့၊ စမ်းသပ်ရန် အကြံပြု</option><option value="Xenova/whisper-small">Whisper Small — ပိုလေး၊ မှတ်ဉာဏ်ပိုလို</option></select></div>
+<button id="run">မြန်မာစာတန်းထိုး စတင်ထုတ်မယ်</button>
+<div id="status" aria-live="polite">ပထမဆုံးအသုံးပြုချိန်မှာ AI Model ကို Download လုပ်ရပါမယ်။ အင်တာနက်မြန်နှုန်းပေါ်မူတည်ပြီး ကြာနိုင်ပါတယ်။</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="result" hidden><h2>ထုတ်ပေးထားတဲ့ SRT</h2><textarea id="srt" spellcheck="false"></textarea><div class="buttons"><button id="download">SRT Download</button><button id="copy" class="secondary">Copy စာသား</button></div></div>
+</section>
+<section class="note"><h2>သိထားရန်</h2><ul>
+<li>API Key မလို၊ လစဉ်ကြေးမရှိ၊ Hosting Server မလိုပါ။ GitHub Pages မှာ အခမဲ့တင်နိုင်ပါတယ်။</li>
+<li>AI Model ကို ပထမတစ်ကြိမ် Download လုပ်ရပါမယ်။ Model က ရာနှင့်ချီ MB ရှိနိုင်ပါတယ်။</li>
+<li>အသံဖိုင်ကို သင့်စက်ထဲမှာပဲ ဖတ်ပါတယ်။ Model Download လုပ်ချိန်ကလွဲပြီး အသံဖိုင်ကို Server သို့ မပို့ပါ။</li>
+<li>၁၅–၃၀ မိနစ်ဖိုင်တွေက ဖုန်း Browser မှာ Memory မလုံလောက်နိုင်ပါ။ Mac/ကွန်ပျူတာ Chrome သို့မဟုတ် Edge နဲ့ ပိုသင့်တော်ပါတယ်။</li>
+<li>Whisper က မြန်မာစာအမှားလုပ်နိုင်ပါတယ်။ Timestamp/စာသားကို ထုတ်ပြီးနောက် ပြန်စစ်ပါ။</li>
+</ul></section><footer>Browser-side transcription · Open-source Whisper model via Transformers.js</footer>
+</main>
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+env.allowLocalModels = false;
+env.useBrowserCache = true;
+const $=id=>document.getElementById(id), fileInput=$('file'), run=$('run'), status=$('status'), bar=$('bar'), result=$('result'), srtBox=$('srt');
+let outName='myanmar-subtitles.srt';
+const stamp=t=>{let ms=Math.max(0,Math.round(t*1000)),h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000);ms%=60000;let s=Math.floor(ms/1000);ms%=1000;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+','+String(ms).padStart(3,'0')};
+function makeSrt(chunks){return chunks.map((c,i)=>{let t=c.timestamp||[0,0];return `${i+1}\n${stamp(t[0])} --> ${stamp(t[1]??t[0]+2)}\n${(c.text||'').trim()}`}).join('\n\n')+'\n'}
+async function getAudio(file){
+ const ctx=new AudioContext(), raw=await file.arrayBuffer(), decoded=await ctx.decodeAudioData(raw);
+ const channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i));
+ const length=decoded.length, mono=new Float32Array(length);
+ for(let i=0;i<length;i++){let sum=0;for(const ch of channels)sum+=ch[i];mono[i]=sum/channels.length}
+ const target=Math.ceil(length*16000/decoded.sampleRate), out=new Float32Array(target), ratio=decoded.sampleRate/16000;
+ for(let i=0;i<target;i++){let p=i*ratio,l=Math.floor(p),f=p-l,a=mono[Math.min(l,length-1)],b=mono[Math.min(l+1,length-1)];out[i]=a+(b-a)*f}
+ await ctx.close();return out;
+}
+run.addEventListener('click',async()=>{
+ const file=fileInput.files?.[0];if(!file){status.textContent='အသံ/ဗီဒီယိုဖိုင် အရင်ရွေးပါ။';return}
+ run.disabled=true;result.hidden=true;bar.style.width='0%';
+ try{
+  status.textContent='AI Model Download / ပြင်ဆင်နေပါတယ်။ ပထမဆုံးအကြိမ် အချိန်ယူနိုင်ပါတယ်…';
+  const asr=await pipeline('automatic-speech-recognition',$('model').value,{progress_callback:p=>{if(p.status==='progress'&&p.total){let n=Math.round(p.loaded/p.total*100);status.textContent=`AI Model Download လုပ်နေသည်… ${n}%`;bar.style.width=n+'%'}}});
+  status.textContent='အသံကို Browser ထဲမှာ ဖတ်နေပါတယ်…';
+  const audio=await getAudio(file), chunkSamples=20*16000, count=Math.ceil(audio.length/chunkSamples), chunks=[];
+  for(let i=0;i<count;i++){
+   status.textContent=`မြန်မာအသံကို စာသားပြောင်းနေပါတယ်… ${i+1}/${count} အပိုင်း`;
+   const segment=audio.slice(i*chunkSamples,Math.min((i+1)*chunkSamples,audio.length));
+   const r=await asr(segment,{language:'burmese',task:'transcribe',return_timestamps:true,chunk_length_s:20,stride_length_s:3});
+   const part=r.chunks?.length?r.chunks:[{text:r.text||'',timestamp:[0,segment.length/16000]}];
+   for(const c of part){const t=c.timestamp||[0,0];chunks.push({text:c.text,timestamp:[t[0]+i*20,(t[1]??t[0]+2)+i*20]})}
+   bar.style.width=Math.round((i+1)/count*100)+'%';
+  }
+  const srt=makeSrt(chunks);if(!srt.trim())throw new Error('စာသားမရရှိပါ။ အသံကို စစ်ပြီး ပြန်စမ်းပါ။');
+  srtBox.value=srt;outName=file.name.replace(/\.[^.]+$/,'')+'.srt';result.hidden=false;status.textContent='ပြီးပါပြီ။ SRT ကို Download လုပ်နိုင်ပါပြီ။';
+ }catch(e){console.error(e);status.textContent='အမှား: '+(e.message||e)+'\nဖုန်းမှာ Memory မလုံလောက်ပါက Mac/ကွန်ပျူတာ Chrome သို့မဟုတ် Edge မှာ စမ်းပါ။'}
+ finally{run.disabled=false}
+});
+$('download').addEventListener('click',()=>{const blob=new Blob(['\uFEFF',srtBox.value],{type:'application/x-subrip;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=outName;a.click();URL.revokeObjectURL(url)});
+$('copy').addEventListener('click',async()=>{await navigator.clipboard.writeText(srtBox.value);status.textContent='SRT စာသား Copy လုပ်ပြီးပါပြီ။'});
+</script></body></html>
